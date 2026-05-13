@@ -1,0 +1,28 @@
+id: livelock/polite_yield
+category: livelock
+title: "Polite Yield Livelock"
+description: |
+  Two goroutines each back off when they detect the other is active,
+  leading to both continuously yielding with no actual progress.
+  CPU is consumed but no work is done.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: livelocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: randomized_backoff
+parameters:
+  goroutines: [2]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Livelock is hardest to detect: CPU is 100% but no progress is made.
+  Only detectable by observing work completion rate over time.
