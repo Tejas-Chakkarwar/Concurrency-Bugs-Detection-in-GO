@@ -1,0 +1,16 @@
+bug_id,go_deadlock,go_vet,race_detector,staticcheck,timeout
+deadlocks/channel_cycle,True,False,True,False,True
+deadlocks/channel_unbuffered_mismatch,True,False,True,False,True
+deadlocks/cond_missed_signal,False,False,True,False,True
+deadlocks/lock_order_inversion,True,False,True,False,True
+deadlocks/rwmutex_upgrade,True,False,True,False,True
+leaks/blocked_receive,False,False,False,False,False
+leaks/context_ignored,False,False,False,False,False
+leaks/timer_not_stopped,False,False,False,False,False
+livelock/polite_yield,False,False,False,False,False
+races/counter,False,False,True,False,False
+races/double_check,False,False,True,False,False
+races/map_access,False,False,True,False,False
+races/slice_append,False,False,True,False,False
+races/struct_field,False,False,True,False,False
+races/visibility_flag,False,False,True,False,False
