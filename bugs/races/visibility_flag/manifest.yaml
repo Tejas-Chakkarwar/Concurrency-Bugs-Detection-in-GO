@@ -1,0 +1,31 @@
+id: races/visibility_flag
+category: race
+title: "Visibility Flag Without Happens-Before"
+description: |
+  A writer sets a bool flag; a reader spin-loops waiting for it.
+  Without proper synchronization, the reader may never observe the update
+  due to CPU caching or compiler reordering.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_atomic
+    file: fixed_atomic.go
+    expected_behavior: correct
+    fix_technique: atomic
+  - name: fixed_channel
+    file: fixed_channel.go
+    expected_behavior: correct
+    fix_technique: channel_ownership
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Demonstrates Go memory model: channel close is the idiomatic happens-before mechanism.

@@ -1,0 +1,31 @@
+id: races/struct_field
+category: race
+title: "Struct Field Data Race"
+description: |
+  Goroutines concurrently increment different fields of the same struct
+  without synchronization. Tests whether the race detector flags accesses
+  to adjacent struct fields.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_mutex
+    file: fixed_mutex.go
+    expected_behavior: correct
+    fix_technique: mutex
+  - name: fixed_atomic
+    file: fixed_atomic.go
+    expected_behavior: correct
+    fix_technique: atomic
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Tests field-level detection granularity of the race detector.

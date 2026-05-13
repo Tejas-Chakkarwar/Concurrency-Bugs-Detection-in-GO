@@ -1,0 +1,34 @@
+id: races/counter
+category: race
+title: "Shared Counter Data Race"
+description: |
+  Multiple goroutines increment a shared int without synchronization.
+  Demonstrates the most basic form of write-write race.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_mutex
+    file: fixed_mutex.go
+    expected_behavior: correct
+    fix_technique: mutex
+  - name: fixed_atomic
+    file: fixed_atomic.go
+    expected_behavior: correct
+    fix_technique: atomic
+  - name: fixed_channel
+    file: fixed_channel.go
+    expected_behavior: correct
+    fix_technique: channel_ownership
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Canonical example. Use as the warm-up in Section 6.

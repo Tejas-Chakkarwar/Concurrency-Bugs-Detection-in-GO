@@ -1,0 +1,31 @@
+id: races/slice_append
+category: race
+title: "Concurrent Slice Append Race"
+description: |
+  Multiple goroutines concurrently append to a shared slice.
+  When the slice grows, the backing array is reallocated, leading to lost
+  writes and incorrect final length.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_mutex
+    file: fixed_mutex.go
+    expected_behavior: correct
+    fix_technique: mutex
+  - name: fixed_channel
+    file: fixed_channel.go
+    expected_behavior: correct
+    fix_technique: channel_ownership
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Slice append races are subtle because they appear to work at small scale.

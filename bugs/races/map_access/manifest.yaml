@@ -1,0 +1,30 @@
+id: races/map_access
+category: race
+title: "Concurrent Map Access"
+description: |
+  Multiple goroutines read and write a shared map without synchronization.
+  The Go runtime detects concurrent map access and panics.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_mutex
+    file: fixed_mutex.go
+    expected_behavior: correct
+    fix_technique: mutex
+  - name: fixed_channel
+    file: fixed_channel.go
+    expected_behavior: correct
+    fix_technique: channel_ownership
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Map access races cause a fatal runtime error, making them highly detectable.

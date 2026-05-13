@@ -1,0 +1,31 @@
+id: races/double_check
+category: race
+title: "Double-Checked Locking Without Atomics"
+description: |
+  Classic double-checked locking pattern implemented without proper
+  synchronization. Multiple goroutines can initialize a singleton
+  concurrently.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: racy
+    fix_technique: none
+  - name: fixed_mutex
+    file: fixed_mutex.go
+    expected_behavior: correct
+    fix_technique: mutex
+  - name: fixed_atomic
+    file: fixed_atomic.go
+    expected_behavior: correct
+    fix_technique: atomic
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [100, 1000]
+detection_expectations:
+  race_detector: true
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Demonstrates why sync.Once exists. Subtle in C++, trivially fixed in Go.
