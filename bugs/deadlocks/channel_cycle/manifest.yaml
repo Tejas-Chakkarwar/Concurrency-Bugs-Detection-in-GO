@@ -1,0 +1,26 @@
+id: deadlocks/channel_cycle
+category: deadlock
+title: "Channel Receive Cycle"
+description: |
+  Two goroutines each wait to receive from the other's channel before
+  proceeding, creating a circular wait with no sender.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: deadlocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: break_cycle
+parameters:
+  goroutines: [2]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: true
+paper_notes: |
+  Channel deadlocks are caught by the Go runtime ("all goroutines are asleep").

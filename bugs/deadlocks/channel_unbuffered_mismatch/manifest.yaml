@@ -1,0 +1,26 @@
+id: deadlocks/channel_unbuffered_mismatch
+category: deadlock
+title: "Unbuffered Channel Send Without Receiver"
+description: |
+  A goroutine sends on an unbuffered channel with no receiver goroutine,
+  blocking the sender indefinitely.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: deadlocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: buffered_channel
+parameters:
+  goroutines: [1]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: true
+paper_notes: |
+  Simplest possible deadlock. Go runtime immediately detects it.

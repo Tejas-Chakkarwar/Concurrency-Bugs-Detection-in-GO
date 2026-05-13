@@ -1,0 +1,26 @@
+id: deadlocks/lock_order_inversion
+category: deadlock
+title: "Lock Order Inversion"
+description: |
+  Two goroutines acquire two mutexes in opposite order, causing a deadlock.
+  Goroutine A: lock mu1, lock mu2. Goroutine B: lock mu2, lock mu1.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: deadlocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: consistent_lock_order
+parameters:
+  goroutines: [2]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: true
+  staticcheck: false
+  timeout: true
+paper_notes: |
+  The canonical deadlock. go-deadlock reliably catches this via lock-order tracking.

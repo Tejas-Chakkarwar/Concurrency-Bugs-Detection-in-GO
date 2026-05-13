@@ -1,0 +1,26 @@
+id: deadlocks/rwmutex_upgrade
+category: deadlock
+title: "RWMutex Upgrade Deadlock"
+description: |
+  A goroutine holding an RLock attempts to upgrade to a write Lock without
+  first releasing the RLock, causing a self-deadlock.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: deadlocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: release_before_upgrade
+parameters:
+  goroutines: [1]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: true
+  staticcheck: false
+  timeout: true
+paper_notes: |
+  Single-goroutine self-deadlock. Simpler than lock-order inversion but equally fatal.

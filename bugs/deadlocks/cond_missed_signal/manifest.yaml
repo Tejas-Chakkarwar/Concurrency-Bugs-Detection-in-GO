@@ -1,0 +1,26 @@
+id: deadlocks/cond_missed_signal
+category: deadlock
+title: "Missed Cond Signal"
+description: |
+  A condition variable Signal() is called before Wait() registers,
+  causing the waiter to block forever on a signal that has already been sent.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: deadlocks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: predicate_check
+parameters:
+  goroutines: [2]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: true
+paper_notes: |
+  Classic condition variable misuse. The fix (always check predicate in a loop) is idiomatic.
