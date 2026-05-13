@@ -1,0 +1,26 @@
+id: leaks/blocked_receive
+category: leak
+title: "Goroutine Blocked on Receive"
+description: |
+  Goroutines block forever waiting to receive from a channel that
+  nobody ever sends to. The parent function returns, leaking the goroutines.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: leaks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: context_cancellation
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  The most common goroutine leak pattern. Detected by runtime.NumGoroutine() checks.

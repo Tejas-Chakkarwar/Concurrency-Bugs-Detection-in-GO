@@ -1,0 +1,26 @@
+id: leaks/context_ignored
+category: leak
+title: "Context Cancellation Ignored"
+description: |
+  Goroutines perform a work loop without checking ctx.Done(), so they
+  continue running after the context is cancelled.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: leaks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: context_cancellation
+parameters:
+  goroutines: [2, 4, 8, 16]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: false
+  timeout: false
+paper_notes: |
+  Context-unaware goroutines are the most common production leak pattern.

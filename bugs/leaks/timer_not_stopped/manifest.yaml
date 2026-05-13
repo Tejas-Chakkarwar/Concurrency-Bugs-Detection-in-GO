@@ -1,0 +1,27 @@
+id: leaks/timer_not_stopped
+category: leak
+title: "Timer Leak in Hot Loop"
+description: |
+  time.After() is called inside a hot loop. Each call creates a new timer
+  channel that cannot be garbage collected until it fires (1 second later),
+  causing timer accumulation and memory growth.
+variants:
+  - name: buggy
+    file: buggy.go
+    expected_behavior: leaks
+    fix_technique: none
+  - name: fixed
+    file: fixed.go
+    expected_behavior: correct
+    fix_technique: timer_reuse
+parameters:
+  goroutines: [1]
+  iterations: [1000, 10000]
+detection_expectations:
+  race_detector: false
+  go_vet: false
+  go_deadlock: false
+  staticcheck: true
+  timeout: false
+paper_notes: |
+  staticcheck SA1015 flags time.After in loops. A rare case where a static tool wins.
