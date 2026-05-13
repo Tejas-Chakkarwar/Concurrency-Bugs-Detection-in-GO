@@ -1,0 +1,15 @@
+# Overhead-focused benchmarks.
+name: overhead
+description: "Measures runtime overhead of race detector."
+
+bugs: all
+
+conditions:
+  gomaxprocs: [4]
+  goroutines: [8]
+  iterations: [10000]
+  race_detector: [true, false]
+
+repetitions: 50
+timeout_seconds: 30
+parallel: 1

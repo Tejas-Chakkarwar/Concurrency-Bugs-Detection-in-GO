@@ -1,0 +1,21 @@
+# Quick sanity run (~5 min). Minimal conditions, few repetitions.
+name: quick
+description: "Fast sanity check. Covers key bugs under minimal conditions."
+
+bugs:
+  - races/counter
+  - races/map_access
+  - deadlocks/lock_order_inversion
+  - deadlocks/channel_cycle
+  - leaks/blocked_receive
+  - livelock/polite_yield
+
+conditions:
+  gomaxprocs: [2, 4]
+  goroutines: [4, 8]
+  iterations: [1000]
+  race_detector: [true, false]
+
+repetitions: 5
+timeout_seconds: 5
+parallel: 1

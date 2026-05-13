@@ -1,0 +1,15 @@
+# Full experiment run (~20-30 min).
+name: full
+description: "Complete sweep. Use for paper results."
+
+bugs: all   # Load all bugs from bugs/ directory
+
+conditions:
+  gomaxprocs: [1, 2, 4, 8]
+  goroutines: [2, 8, 32]
+  iterations: [100, 10000]
+  race_detector: [true, false]
+
+repetitions: 20
+timeout_seconds: 10
+parallel: 1
