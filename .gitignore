@@ -1,0 +1,39 @@
+# Experiment results (can be large)
+results/raw/
+results/tables/
+results/figures/
+*.trace
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+analysis/__pycache__/
+.venv/
+
+# Go build artifacts
+*.test
+/runner
+/catalog
+/harness/cmd/catalog/catalog
+/harness/cmd/runner/runner
+/harness/cmd/catalog/catalog
+/traces/collector/collector
+/traces/analyzer/analyzer
+/analyzer
+/collector
+/blocked_receive
+/channel_cycle
+/channel_unbuffered_mismatch
+/cond_missed_signal
+/context_ignored
+/double_check
+/lock_order_inversion
+/polite_yield
+/rwmutex_upgrade
+/struct_field
+/timer_not_stopped
+/visibility_flag
+
+# OS
+.DS_Store
